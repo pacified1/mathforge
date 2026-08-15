@@ -1,0 +1,4676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MathForge v2</title>
+
+<style>
+:root{
+  --bg:#070b14;
+  --panel:#101827;
+  --panel2:#162238;
+  --panel3:#0c1320;
+  --line:#293953;
+  --text:#f4f7ff;
+  --muted:#91a0b8;
+  --blue:#5792ff;
+  --blue2:#82b0ff;
+  --green:#2bd47d;
+  --red:#ff5d70;
+  --yellow:#ffd166;
+  --purple:#ad8cff;
+  --orange:#ff9d4d;
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  min-height:100vh;
+  background:
+    radial-gradient(circle at 50% -20%,#21375f 0,#070b14 48%);
+  color:var(--text);
+  font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;
+}
+
+button,input{
+  font:inherit;
+}
+
+button{cursor:pointer}
+
+.hidden{display:none!important}
+
+.app{
+  width:min(1100px,calc(100% - 24px));
+  margin:auto;
+  padding:18px 0 60px;
+}
+
+/* ---------- HEADER ---------- */
+
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:20px;
+}
+
+.logo{
+  font-size:27px;
+  font-weight:950;
+  letter-spacing:-1px;
+}
+
+.logo span{color:var(--blue)}
+
+.sub{
+  color:var(--muted);
+  font-size:12px;
+}
+
+.profile-pill{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:8px 12px;
+}
+
+.avatar{
+  width:30px;
+  height:30px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  background:#21365d;
+}
+
+.profile-pill small{
+  color:var(--muted);
+}
+
+/* ---------- COMMON ---------- */
+
+.card{
+  background:rgba(16,24,39,.95);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:23px;
+  box-shadow:0 20px 70px #0005;
+}
+
+.btn{
+  border:0;
+  border-radius:10px;
+  padding:11px 15px;
+  color:white;
+  background:#30415d;
+  font-weight:750;
+}
+
+.btn:hover{filter:brightness(1.12)}
+
+.btn.primary{background:var(--blue)}
+.btn.green{background:#147b4b}
+.btn.red{background:#7e2635}
+.btn.purple{background:#6345ae}
+
+.btn.small{
+  padding:7px 10px;
+  font-size:13px;
+}
+
+.muted{color:var(--muted)}
+
+.title{
+  font-size:28px;
+  margin:0 0 8px;
+}
+
+.subtitle{
+  color:var(--muted);
+  line-height:1.55;
+}
+
+.grid{
+  display:grid;
+  gap:12px;
+}
+
+/* ---------- LOGIN ---------- */
+
+.login{
+  min-height:82vh;
+  display:grid;
+  place-items:center;
+}
+
+.login-card{
+  width:min(580px,100%);
+  text-align:center;
+}
+
+.login-logo{
+  font-size:45px;
+  font-weight:950;
+}
+
+.login-logo span{color:var(--blue)}
+
+.profile-list{
+  display:grid;
+  gap:10px;
+  margin:25px 0;
+}
+
+.profile-choice{
+  width:100%;
+  border:1px solid var(--line);
+  background:var(--panel2);
+  color:white;
+  padding:15px;
+  border-radius:13px;
+  display:flex;
+  align-items:center;
+  gap:13px;
+  text-align:left;
+}
+
+.profile-choice:hover{
+  border-color:var(--blue);
+}
+
+.profile-choice .name{
+  font-weight:850;
+}
+
+.profile-choice small{
+  color:var(--muted);
+}
+
+.avatar.big{
+  width:44px;
+  height:44px;
+  font-size:22px;
+}
+
+.add-profile{
+  display:flex;
+  gap:8px;
+}
+
+.add-profile input{
+  flex:1;
+  min-width:0;
+  background:var(--panel3);
+  border:1px solid var(--line);
+  color:white;
+  padding:12px;
+  border-radius:10px;
+}
+
+/* ---------- NAV ---------- */
+
+.nav{
+  display:flex;
+  gap:7px;
+  flex-wrap:wrap;
+  margin-bottom:15px;
+}
+
+.nav button{
+  border:1px solid var(--line);
+  background:var(--panel);
+  color:#cbd6e9;
+  padding:9px 13px;
+  border-radius:9px;
+}
+
+.nav button.active{
+  background:#1b3159;
+  color:#fff;
+  border-color:#3d6db6;
+}
+
+/* ---------- DASHBOARD ---------- */
+
+.hero{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+  padding:5px 0 20px;
+}
+
+.hero h1{
+  margin:0;
+  font-size:34px;
+}
+
+.hero p{
+  margin:5px 0 0;
+  color:var(--muted);
+}
+
+.xp-box{
+  min-width:170px;
+  background:var(--panel3);
+  padding:13px;
+  border-radius:12px;
+  border:1px solid var(--line);
+}
+
+.xp-head{
+  display:flex;
+  justify-content:space-between;
+  font-size:12px;
+  color:var(--muted);
+  margin-bottom:6px;
+}
+
+.xp-bar,
+.skill-bar{
+  height:8px;
+  background:#070c15;
+  border-radius:99px;
+  overflow:hidden;
+}
+
+.xp-fill,
+.skill-fill{
+  height:100%;
+  border-radius:99px;
+  background:linear-gradient(90deg,var(--blue),var(--purple));
+}
+
+.stat-grid{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:10px;
+  margin:15px 0;
+}
+
+.stat{
+  background:var(--panel3);
+  border:1px solid #1d2b41;
+  border-radius:12px;
+  padding:14px;
+  text-align:center;
+}
+
+.stat b{
+  font-size:21px;
+  display:block;
+}
+
+.stat small{color:var(--muted)}
+
+.dashboard-grid{
+  display:grid;
+  grid-template-columns:1.2fr .8fr;
+  gap:14px;
+}
+
+.training-card{
+  background:
+    linear-gradient(135deg,#172a4b,#111827);
+  border:1px solid #304e7d;
+}
+
+.training-card h2{
+  margin:4px 0;
+}
+
+.skill{
+  margin:14px 0;
+}
+
+.skill-head{
+  display:flex;
+  justify-content:space-between;
+  font-size:13px;
+  margin-bottom:6px;
+}
+
+.skill-head span:last-child{
+  color:var(--muted);
+}
+
+/* ---------- TOPIC CARDS ---------- */
+
+.topic-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:11px;
+}
+
+.topic-card{
+  background:var(--panel2);
+  border:1px solid var(--line);
+  border-radius:13px;
+  padding:15px;
+}
+
+.topic-card h3{
+  margin:0 0 5px;
+}
+
+.topic-card p{
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.45;
+  min-height:34px;
+}
+
+/* ---------- TRAINING ---------- */
+
+.game-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:18px;
+}
+
+.tag{
+  display:inline-block;
+  padding:5px 9px;
+  border-radius:20px;
+  background:#1a3158;
+  color:#8db7ff;
+  font-size:12px;
+  font-weight:800;
+}
+
+.difficulty{
+  padding:5px 9px;
+  border-radius:20px;
+  font-size:11px;
+  font-weight:900;
+}
+
+.easy{background:#113b2b;color:#52e39a}
+.mid{background:#4a3910;color:#ffd96a}
+.hard{background:#4a2026;color:#ff8492}
+.expert{background:#342158;color:#c3a5ff}
+
+.question-box{
+  background:var(--panel3);
+  border:1px solid #1f2e46;
+  border-radius:15px;
+  padding:30px 20px;
+  text-align:center;
+}
+
+.question-type{
+  color:var(--yellow);
+  font-size:11px;
+  font-weight:900;
+  letter-spacing:.7px;
+}
+
+.question{
+  font-size:27px;
+  line-height:1.6;
+  white-space:pre-line;
+  margin:20px auto;
+  max-width:820px;
+}
+
+.answer-row{
+  max-width:650px;
+  margin:auto;
+  display:flex;
+  gap:8px;
+}
+
+.answer{
+  flex:1;
+  min-width:0;
+  background:#17233a;
+  color:white;
+  border:2px solid #30415e;
+  border-radius:10px;
+  padding:13px;
+  outline:none;
+}
+
+.answer:focus{
+  border-color:var(--blue);
+}
+
+.tools{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:7px;
+  margin-top:12px;
+}
+
+.feedback{
+  max-width:800px;
+  margin:17px auto 0;
+  text-align:left;
+  border-radius:12px;
+  padding:16px;
+  display:none;
+}
+
+.feedback.show{display:block}
+.feedback.good{
+  background:#0c2b1d;
+  border:1px solid #1b754a;
+}
+.feedback.bad{
+  background:#30131a;
+  border:1px solid #7e2a39;
+}
+
+.feedback h3{
+  margin:0 0 7px;
+}
+
+.feedback p{
+  white-space:pre-line;
+  line-height:1.6;
+  color:#d5deeb;
+}
+
+.mistake-options{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+  margin-top:10px;
+}
+
+.mistake-options button{
+  background:#1a2538;
+  color:#d9e2f0;
+  border:1px solid #33445f;
+  border-radius:8px;
+  padding:7px 9px;
+  font-size:12px;
+}
+
+/* ---------- LEARN ---------- */
+
+.learn-layout{
+  display:grid;
+  grid-template-columns:250px 1fr;
+  gap:14px;
+}
+
+.chapter-list{
+  display:grid;
+  gap:6px;
+}
+
+.chapter-btn{
+  border:1px solid var(--line);
+  background:var(--panel2);
+  color:#d8e1ef;
+  border-radius:9px;
+  padding:10px;
+  text-align:left;
+}
+
+.chapter-btn.active{
+  background:#1d345c;
+  border-color:#4777bd;
+}
+
+.lesson{
+  line-height:1.7;
+}
+
+.lesson h2{
+  font-size:30px;
+  margin-top:0;
+}
+
+.lesson h3{
+  color:#9ec0ff;
+  margin-top:25px;
+}
+
+.math{
+  background:#080e18;
+  border:1px solid #24334b;
+  border-radius:10px;
+  padding:15px;
+  margin:12px 0;
+  font-family:Georgia,serif;
+  font-size:19px;
+  overflow:auto;
+}
+
+.note{
+  border-left:4px solid var(--blue);
+  background:#101e34;
+  padding:12px 15px;
+  border-radius:0 9px 9px 0;
+  color:#d7e4fa;
+}
+
+.warning{
+  border-left:4px solid var(--yellow);
+  background:#302711;
+  padding:12px 15px;
+  border-radius:0 9px 9px 0;
+}
+
+/* ---------- FUN FACT ---------- */
+
+.funfact{
+  border:1px solid #664d1e;
+  background:
+    radial-gradient(circle at 90% 0,#503b12,#15130d 50%);
+}
+
+.funfact .emoji{
+  font-size:42px;
+}
+
+.challenge-box{
+  background:var(--panel3);
+  border:1px solid var(--line);
+  border-radius:13px;
+  padding:17px;
+  margin-top:18px;
+}
+
+/* ---------- SCOREBOARD ---------- */
+
+.table-wrap{overflow:auto}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+  min-width:650px;
+}
+
+th,td{
+  padding:12px;
+  border-bottom:1px solid #223149;
+  text-align:left;
+}
+
+th{
+  color:var(--muted);
+  font-size:12px;
+}
+
+.rank{
+  font-weight:900;
+  color:var(--yellow);
+}
+
+/* ---------- CALCULATOR ---------- */
+
+.calculator{
+  position:fixed;
+  right:18px;
+  bottom:18px;
+  width:290px;
+  background:#111a2b;
+  border:1px solid #405170;
+  border-radius:16px;
+  padding:14px;
+  box-shadow:0 25px 80px #000c;
+  z-index:50;
+}
+
+.calc-head{
+  display:flex;
+  justify-content:space-between;
+  margin-bottom:9px;
+  font-weight:850;
+}
+
+.calculator input{
+  width:100%;
+  background:#070c15;
+  border:1px solid var(--line);
+  color:white;
+  border-radius:8px;
+  padding:11px;
+  text-align:right;
+  margin-bottom:7px;
+}
+
+.calc-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:6px;
+}
+
+.calc-grid button{
+  border:0;
+  background:#22314a;
+  color:white;
+  padding:11px;
+  border-radius:7px;
+}
+
+/* ---------- TOAST ---------- */
+
+.toast{
+  position:fixed;
+  left:50%;
+  bottom:25px;
+  transform:translateX(-50%);
+  background:#17253a;
+  border:1px solid #405674;
+  padding:11px 16px;
+  border-radius:10px;
+  box-shadow:0 10px 30px #0008;
+  z-index:100;
+}
+
+/* ---------- RESPONSIVE ---------- */
+
+@media(max-width:800px){
+  .stat-grid{grid-template-columns:repeat(2,1fr)}
+  .dashboard-grid{grid-template-columns:1fr}
+  .topic-grid{grid-template-columns:1fr}
+  .learn-layout{grid-template-columns:1fr}
+  .hero{flex-direction:column;align-items:flex-start}
+}
+
+@media(max-width:550px){
+  .answer-row{flex-direction:column}
+  .question{font-size:21px}
+  .calculator{
+    width:calc(100% - 36px);
+    right:18px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ======================================================
+     LOGIN
+====================================================== -->
+
+<div id="loginScreen" class="login">
+  <div class="card login-card">
+
+    <div class="login-logo">
+      Math<span>Forge</span>
+    </div>
+
+    <p class="subtitle">
+      Your personal mathematical gym.
+      <br>
+      Learn → struggle → understand → master.
+    </p>
+
+    <h3>Who's training?</h3>
+
+    <div id="profileList" class="profile-list"></div>
+
+    <div class="add-profile">
+      <input id="newProfile" placeholder="Brother's / your name">
+      <button class="btn primary" onclick="createProfile()">
+        + Profile
+      </button>
+    </div>
+
+    <p class="muted" style="font-size:12px;margin-top:15px">
+      Profiles are saved locally in this browser.
+    </p>
+
+  </div>
+</div>
+
+
+<!-- ======================================================
+     MAIN APP
+====================================================== -->
+
+<div id="app" class="app hidden">
+
+<header>
+
+  <div>
+    <div class="logo">Math<span>Forge</span> 🧠</div>
+    <div class="sub">Foundation → Higher Mathematics</div>
+  </div>
+
+  <button class="profile-pill" onclick="logout()">
+    <div id="headerAvatar" class="avatar">🧠</div>
+    <div>
+      <b id="headerName">Player</b><br>
+      <small>switch profile</small>
+    </div>
+  </button>
+
+</header>
+
+
+<div class="nav">
+
+  <button id="navDashboard" onclick="showPage('dashboard')">
+    🏠 Dashboard
+  </button>
+
+  <button id="navTrain" onclick="showPage('train')">
+    🧠 Train
+  </button>
+
+  <button id="navLearn" onclick="showPage('learn')">
+    📚 Learn
+  </button>
+
+  <button id="navFun" onclick="showPage('fun')">
+    💡 Fun Facts
+  </button>
+
+  <button id="navScore" onclick="showPage('score')">
+    🏆 Scoreboard
+  </button>
+
+  <button onclick="toggleCalculator()">
+    🧮 Calculator
+  </button>
+
+</div>
+
+
+<!-- ======================================================
+     DASHBOARD
+====================================================== -->
+
+<section id="dashboardPage">
+
+  <div class="card">
+
+    <div class="hero">
+
+      <div>
+        <h1 id="welcome">Welcome.</h1>
+        <p id="dashboardMessage">
+          Let's strengthen the parts that actually need strengthening.
+        </p>
+      </div>
+
+      <div class="xp-box">
+
+        <div class="xp-head">
+          <span id="levelText">Level 1</span>
+          <span id="xpText">0 XP</span>
+        </div>
+
+        <div class="xp-bar">
+          <div id="xpFill" class="xp-fill"></div>
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <div class="stat-grid">
+
+      <div class="stat">
+        <b id="statAccuracy">0%</b>
+        <small>Accuracy</small>
+      </div>
+
+      <div class="stat">
+        <b id="statSpeed">—</b>
+        <small>Avg. speed</small>
+      </div>
+
+      <div class="stat">
+        <b id="statStreak">0</b>
+        <small>Streak</small>
+      </div>
+
+      <div class="stat">
+        <b id="statMastery">0%</b>
+        <small>Mastery</small>
+      </div>
+
+      <div class="stat">
+        <b id="statQuestions">0</b>
+        <small>Questions</small>
+      </div>
+
+    </div>
+
+
+    <div class="dashboard-grid">
+
+      <div class="card training-card">
+
+        <span class="tag">🎯 RECOMMENDED</span>
+
+        <h2 id="recommendedTopic">
+          Start your first session
+        </h2>
+
+        <p id="recommendedReason" class="subtitle">
+          MathForge will learn where your weaknesses are.
+        </p>
+
+        <button class="btn primary" onclick="startTraining()">
+          Start Training →
+        </button>
+
+      </div>
+
+
+      <div>
+
+        <h3 style="margin-top:0">Your biggest gaps</h3>
+
+        <div id="weakSkills"></div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <div class="card" style="margin-top:14px">
+
+    <h2 class="title">Learning map</h2>
+
+    <p class="subtitle">
+      Don't know a chapter? Learn it first. Already know it?
+      Train it at higher difficulty.
+    </p>
+
+    <div id="topicGrid" class="topic-grid"></div>
+
+  </div>
+
+</section>
+
+
+<!-- ======================================================
+     TRAIN
+====================================================== -->
+
+<section id="trainPage" class="hidden">
+
+  <div class="card">
+
+    <div class="game-top">
+
+      <button class="btn small" onclick="showPage('dashboard')">
+        ← Dashboard
+      </button>
+
+      <div style="text-align:center">
+        <b id="sessionTitle">Training</b><br>
+        <small id="sessionProgress" class="muted">
+          Question 1
+        </small>
+      </div>
+
+      <div>
+        <span id="questionDifficulty" class="difficulty easy">
+          EASY
+        </span>
+      </div>
+
+    </div>
+
+
+    <div class="question-box">
+
+      <span id="questionTopic" class="tag">
+        Mathematics
+      </span>
+
+      <div id="questionType" class="question-type">
+        THINK
+      </div>
+
+      <div id="questionText" class="question">
+        Ready?
+      </div>
+
+      <div class="answer-row">
+
+        <input
+          id="answerInput"
+          class="answer"
+          placeholder="Your answer..."
+          autocomplete="off"
+        >
+
+        <button
+          class="btn primary"
+          onclick="submitAnswer()">
+          Check
+        </button>
+
+      </div>
+
+
+      <div class="tools">
+
+        <button class="btn small" onclick="showHint()">
+          💡 Hint
+        </button>
+
+        <button class="btn small" onclick="toggleCalculator()">
+          🧮 Calculator
+        </button>
+
+        <button class="btn small" onclick="skipQuestion()">
+          Skip
+        </button>
+
+      </div>
+
+
+      <div id="hintBox" class="muted"
+           style="margin-top:12px;white-space:pre-line">
+      </div>
+
+
+      <div id="feedback" class="feedback">
+
+        <h3 id="feedbackTitle"></h3>
+
+        <p id="feedbackText"></p>
+
+        <div id="mistakeArea" class="hidden">
+
+          <b>What happened?</b>
+
+          <div class="mistake-options">
+
+            <button onclick="recordMistake('arithmetic')">
+              🧮 Arithmetic
+            </button>
+
+            <button onclick="recordMistake('sign')">
+              ➕➖ Signs
+            </button>
+
+            <button onclick="recordMistake('operations')">
+              🔀 Lost operations
+            </button>
+
+            <button onclick="recordMistake('fractions')">
+              ➗ Fractions
+            </button>
+
+            <button onclick="recordMistake('concept')">
+              🧠 Concept
+            </button>
+
+            <button onclick="recordMistake('method')">
+              ❓ Didn't know method
+            </button>
+
+          </div>
+
+        </div>
+
+        <button
+          id="nextQuestionBtn"
+          class="btn"
+          onclick="nextQuestion()"
+          style="margin-top:12px">
+          Next →
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- ======================================================
+     LEARN
+====================================================== -->
+
+<section id="learnPage" class="hidden">
+
+  <div class="card">
+
+    <h1 class="title">📚 Learn</h1>
+
+    <p class="subtitle">
+      These aren't cheat sheets. They're designed to build the
+      mental model underneath the formulas.
+    </p>
+
+    <div class="learn-layout" style="margin-top:18px">
+
+      <div id="chapterList" class="chapter-list"></div>
+
+      <article id="lessonContent" class="lesson"></article>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- ======================================================
+     FUN FACTS
+====================================================== -->
+
+<section id="funPage" class="hidden">
+
+  <div class="card funfact">
+
+    <div class="emoji">💡</div>
+
+    <h1 id="funTitle" class="title">
+      Deep Mathematical Mistake
+    </h1>
+
+    <p id="funText" class="subtitle"></p>
+
+    <div id="funMath" class="math"></div>
+
+    <div class="note">
+      <b>Remember this:</b>
+      <span id="funRemember"></span>
+    </div>
+
+
+    <div class="challenge-box">
+
+      <span class="tag">🎯 CATCH YOURSELF</span>
+
+      <div id="funQuestion"
+           class="question"
+           style="font-size:22px">
+      </div>
+
+      <div class="answer-row">
+
+        <input id="funAnswer"
+               class="answer"
+               placeholder="Your answer...">
+
+        <button class="btn primary"
+                onclick="checkFunFact()">
+          Check
+        </button>
+
+      </div>
+
+      <p id="funFeedback"
+         class="muted"
+         style="white-space:pre-line">
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- ======================================================
+     SCOREBOARD
+====================================================== -->
+
+<section id="scorePage" class="hidden">
+
+  <div class="card">
+
+    <h1 class="title">🏆 Family Scoreboard</h1>
+
+    <p class="subtitle">
+      XP is fun. Understanding, accuracy, speed and improvement
+      matter more.
+    </p>
+
+    <div class="table-wrap" style="margin-top:20px">
+
+      <table>
+
+        <thead>
+
+          <tr>
+            <th>#</th>
+            <th>Player</th>
+            <th>Percentile*</th>
+            <th>Accuracy</th>
+            <th>Speed</th>
+            <th>Mastery</th>
+            <th>XP</th>
+          </tr>
+
+        </thead>
+
+        <tbody id="scoreboardBody"></tbody>
+
+      </table>
+
+    </div>
+
+    <p class="muted" style="font-size:11px;margin-top:15px">
+      *Percentile is relative to the profiles stored in this browser.
+      It is not a global mathematical ranking.
+    </p>
+
+  </div>
+
+</section>
+
+</div>
+
+
+<!-- ======================================================
+     CALCULATOR
+====================================================== -->
+
+<div id="calculator" class="calculator hidden">
+
+  <div class="calc-head">
+
+    <span>🧮 Calculator</span>
+
+    <button
+      style="background:none;border:0;color:#91a0b8"
+      onclick="toggleCalculator()">
+      ✕
+    </button>
+
+  </div>
+
+  <input id="calcDisplay" readonly>
+
+  <div class="calc-grid">
+
+    <button onclick="calcClear()">C</button>
+    <button onclick="calcInput('(')">(</button>
+    <button onclick="calcInput(')')">)</button>
+    <button onclick="calcInput('/')">÷</button>
+
+    <button onclick="calcInput('7')">7</button>
+    <button onclick="calcInput('8')">8</button>
+    <button onclick="calcInput('9')">9</button>
+    <button onclick="calcInput('*')">×</button>
+
+    <button onclick="calcInput('4')">4</button>
+    <button onclick="calcInput('5')">5</button>
+    <button onclick="calcInput('6')">6</button>
+    <button onclick="calcInput('-')">−</button>
+
+    <button onclick="calcInput('1')">1</button>
+    <button onclick="calcInput('2')">2</button>
+    <button onclick="calcInput('3')">3</button>
+    <button onclick="calcInput('+')">+</button>
+
+    <button onclick="calcInput('0')">0</button>
+    <button onclick="calcInput('.')">.</button>
+    <button onclick="calcBack()">⌫</button>
+    <button onclick="calcEqual()">=</button>
+
+  </div>
+
+</div>
+
+
+<div id="toast" class="toast hidden"></div>
+
+
+<script>
+/* =========================================================
+   MATHFORGE ENGINE
+========================================================= */
+
+/*
+  IMPORTANT:
+
+  Everything is stored in localStorage.
+
+  Profiles are separate objects.
+
+  This makes the prototype completely offline.
+*/
+
+
+const DB_KEY = "mathforge_v2_db";
+
+let db = loadDB();
+let currentUser = null;
+
+let page = "dashboard";
+
+let session = {
+  active:false,
+  question:null,
+  number:0,
+  correct:0,
+  total:0,
+  startTime:0,
+  elapsed:0,
+  pendingMistake:false
+};
+
+
+/* =========================================================
+   TOPICS
+========================================================= */
+
+const TOPICS = {
+
+  "Layered Mathematics":{
+    icon:"🔗",
+    description:"Mixed operations, fractions, signs and mathematical structure."
+  },
+
+  "Division & Fractions":{
+    icon:"➗",
+    description:"Higher-level division, algebraic fractions and nested expressions."
+  },
+
+  "Algebra":{
+    icon:"x²",
+    description:"Manipulation, identities, equations and expressions."
+  },
+
+  "Factorisation":{
+    icon:"🧩",
+    description:"Factor pairs, middle-term splitting and harder quadratics."
+  },
+
+  "Sets":{
+    icon:"⭕",
+    description:"Sets, operations, subsets, Cartesian products and Venn diagrams."
+  },
+
+  "Relations":{
+    icon:"🔗",
+    description:"Ordered pairs, domain, range and relation properties."
+  },
+
+  "Functions":{
+    icon:"f(x)",
+    description:"Notation, domain/range, composition, inverse and transformations."
+  },
+
+  "Statistics":{
+    icon:"📊",
+    description:"Mean, variance, standard deviation and interpretation."
+  },
+
+  "Trigonometry":{
+    icon:"📐",
+    description:"Core identities, equations and trigonometric reasoning."
+  },
+
+  "Trig Functions":{
+    icon:"〽️",
+    description:"Graphs, transformations, radians, periodicity and inverse trig."
+  },
+
+  "Matrices":{
+    icon:"▦",
+    description:"Basics through multiplication, determinants, inverse and systems."
+  },
+
+  "Sequences":{
+    icon:"🔢",
+    description:"Arithmetic, geometric and higher-level sequence thinking."
+  },
+
+  "Probability":{
+    icon:"🎲",
+    description:"Counting, conditional probability and distributions."
+  },
+
+  "Calculus":{
+    icon:"∫",
+    description:"Limits, derivatives, integration and conceptual calculus."
+  }
+
+};
+
+
+/* =========================================================
+   DATABASE
+========================================================= */
+
+function loadDB(){
+
+  try{
+
+    const saved =
+      JSON.parse(
+        localStorage.getItem(DB_KEY)
+      );
+
+    if(saved && saved.users)
+      return saved;
+
+  }catch(e){}
+
+  return {
+    current:null,
+    users:{}
+  };
+}
+
+
+function saveDB(){
+
+  localStorage.setItem(
+    DB_KEY,
+    JSON.stringify(db)
+  );
+}
+
+
+/* =========================================================
+   NEW USER
+========================================================= */
+
+function blankUser(name){
+
+  const skills={};
+
+  Object.keys(TOPICS).forEach(topic=>{
+
+    skills[topic]={
+      rating:1,
+      attempts:0,
+      correct:0,
+      time:0,
+      mistakes:{
+        arithmetic:0,
+        sign:0,
+        operations:0,
+        fractions:0,
+        concept:0,
+        method:0
+      }
+    };
+
+  });
+
+  return {
+
+    name:name,
+
+    avatar:
+      ["🧠","🦊","🐼","🐯","🚀","⚡","🔥","🎓"]
+      [Object.keys(db.users).length%8],
+
+    xp:0,
+
+    attempts:0,
+    correct:0,
+
+    totalTime:0,
+
+    streak:0,
+    bestStreak:0,
+
+    skills:skills,
+
+    history:[],
+
+    funFactsSeen:[],
+
+    created:Date.now()
+
+  };
+}
+
+
+function createProfile(){
+
+  const input=
+    document.getElementById("newProfile");
+
+  const name=input.value.trim();
+
+  if(!name){
+    toast("Give the profile a name.");
+    return;
+  }
+
+  if(
+    Object.keys(db.users)
+      .some(
+        n=>n.toLowerCase()===name.toLowerCase()
+      )
+  ){
+
+    toast("That profile already exists.");
+    return;
+  }
+
+  db.users[name]=blankUser(name);
+
+  saveDB();
+
+  input.value="";
+
+  renderProfiles();
+}
+
+
+/* =========================================================
+   LOGIN
+========================================================= */
+
+function login(name){
+
+  currentUser=name;
+
+  db.current=name;
+
+  saveDB();
+
+  document
+    .getElementById("loginScreen")
+    .classList.add("hidden");
+
+  document
+    .getElementById("app")
+    .classList.remove("hidden");
+
+  renderAll();
+
+  showPage("dashboard");
+}
+
+
+function logout(){
+
+  currentUser=null;
+
+  db.current=null;
+
+  saveDB();
+
+  document
+    .getElementById("app")
+    .classList.add("hidden");
+
+  document
+    .getElementById("loginScreen")
+    .classList.remove("hidden");
+
+  renderProfiles();
+}
+
+
+/* =========================================================
+   PROFILES
+========================================================= */
+
+function renderProfiles(){
+
+  const box=
+    document.getElementById("profileList");
+
+  box.innerHTML="";
+
+  const names=
+    Object.keys(db.users);
+
+  if(!names.length){
+
+    box.innerHTML=`
+      <div class="muted">
+        Create the first profile below.
+      </div>
+    `;
+
+    return;
+  }
+
+  names.forEach(name=>{
+
+    const u=db.users[name];
+
+    const div=
+      document.createElement("button");
+
+    div.className="profile-choice";
+
+    div.innerHTML=`
+      <div class="avatar big">${u.avatar}</div>
+
+      <div>
+        <div class="name">${escapeHTML(name)}</div>
+        <small>
+          Level ${levelOf(u)}
+          • ${u.xp} XP
+          • ${u.attempts} questions
+        </small>
+      </div>
+    `;
+
+    div.onclick=()=>login(name);
+
+    box.appendChild(div);
+
+  });
+
+}
+
+
+/* =========================================================
+   LEVEL
+========================================================= */
+
+function levelOf(u){
+
+  return Math.floor(
+    u.xp/300
+  )+1;
+
+}
+
+
+/* =========================================================
+   PAGE NAVIGATION
+========================================================= */
+
+function showPage(target){
+
+  page=target;
+
+  [
+    "dashboardPage",
+    "trainPage",
+    "learnPage",
+    "funPage",
+    "scorePage"
+  ].forEach(id=>{
+    document.getElementById(id)
+      .classList.add("hidden");
+  });
+
+  const map={
+    dashboard:"dashboardPage",
+    train:"trainPage",
+    learn:"learnPage",
+    fun:"funPage",
+    score:"scorePage"
+  };
+
+  document
+    .getElementById(map[target])
+    .classList.remove("hidden");
+
+  document
+    .querySelectorAll(".nav button")
+    .forEach(b=>b.classList.remove("active"));
+
+  const navMap={
+    dashboard:"navDashboard",
+    train:"navTrain",
+    learn:"navLearn",
+    fun:"navFun",
+    score:"navScore"
+  };
+
+  if(navMap[target])
+    document
+      .getElementById(navMap[target])
+      .classList.add("active");
+
+  if(target==="learn")
+    renderLearn();
+
+  if(target==="fun")
+    renderFunFact();
+
+  if(target==="score")
+    renderScoreboard();
+
+}
+
+
+/* =========================================================
+   DASHBOARD
+========================================================= */
+
+function renderAll(){
+
+  if(!currentUser)return;
+
+  const u=db.users[currentUser];
+
+  document.getElementById("headerName")
+    .textContent=u.name;
+
+  document.getElementById("headerAvatar")
+    .textContent=u.avatar;
+
+  document.getElementById("welcome")
+    .textContent=`Welcome back, ${u.name}.`;
+
+  document.getElementById("levelText")
+    .textContent=`Level ${levelOf(u)}`;
+
+  document.getElementById("xpText")
+    .textContent=`${u.xp} XP`;
+
+  const levelXP=
+    u.xp%300;
+
+  document.getElementById("xpFill")
+    .style.width=
+    Math.round(levelXP/300*100)+"%";
+
+
+  const accuracy=
+    u.attempts
+      ?Math.round(u.correct/u.attempts*100)
+      :0;
+
+  const speed=
+    u.attempts
+      ?Math.round(u.totalTime/u.attempts)
+      :0;
+
+  document.getElementById("statAccuracy")
+    .textContent=accuracy+"%";
+
+  document.getElementById("statSpeed")
+    .textContent=
+    speed?speed+"s":"—";
+
+  document.getElementById("statStreak")
+    .textContent=u.streak;
+
+  document.getElementById("statMastery")
+    .textContent=
+    masteryOf(u)+"%";
+
+  document.getElementById("statQuestions")
+    .textContent=u.attempts;
+
+
+  renderWeakSkills(u);
+  renderTopics(u);
+  renderRecommended(u);
+
+}
+
+
+/* =========================================================
+   SKILL RATING
+========================================================= */
+
+function masteryOf(u){
+
+  const values=
+    Object.values(u.skills)
+      .map(s=>Math.min(10,s.rating));
+
+  return Math.round(
+    values.reduce((a,b)=>a+b,0)/
+    values.length/
+    10*
+    100
+  );
+
+}
+
+
+function skillPercent(s){
+
+  return Math.round(
+    Math.min(10,s.rating)/10*100
+  );
+
+}
+
+
+function renderWeakSkills(u){
+
+  const box=
+    document.getElementById("weakSkills");
+
+  const list=
+    Object.entries(u.skills)
+      .sort((a,b)=>a[1].rating-b[1].rating)
+      .slice(0,4);
+
+  box.innerHTML="";
+
+  list.forEach(([topic,s])=>{
+
+    box.innerHTML+=`
+      <div class="skill">
+
+        <div class="skill-head">
+          <span>${TOPICS[topic].icon} ${topic}</span>
+          <span>${skillPercent(s)}%</span>
+        </div>
+
+        <div class="skill-bar">
+          <div
+            class="skill-fill"
+            style="width:${skillPercent(s)}%">
+          </div>
+        </div>
+
+      </div>
+    `;
+
+  });
+
+}
+
+
+function renderTopics(u){
+
+  const box=
+    document.getElementById("topicGrid");
+
+  box.innerHTML="";
+
+  Object.entries(TOPICS).forEach(([topic,info])=>{
+
+    const percent=
+      skillPercent(u.skills[topic]);
+
+    box.innerHTML+=`
+
+      <div class="topic-card">
+
+        <h3>
+          ${info.icon} ${topic}
+        </h3>
+
+        <p>${info.description}</p>
+
+        <div class="skill-bar">
+          <div
+            class="skill-fill"
+            style="width:${percent}%">
+          </div>
+        </div>
+
+        <div style="display:flex;gap:6px;margin-top:10px">
+
+          <button
+            class="btn small"
+            onclick="openLesson('${escapeAttr(topic)}')">
+            Learn
+          </button>
+
+          <button
+            class="btn small primary"
+            onclick="startTraining('${escapeAttr(topic)}')">
+            Train
+          </button>
+
+        </div>
+
+      </div>
+
+    `;
+
+  });
+
+}
+
+
+function renderRecommended(u){
+
+  const weakest=
+    Object.entries(u.skills)
+      .sort((a,b)=>a[1].rating-b[1].rating)[0];
+
+  const topic=weakest[0];
+  const s=weakest[1];
+
+  document.getElementById("recommendedTopic")
+    .textContent=
+    `${TOPICS[topic].icon} ${topic}`;
+
+  document.getElementById("recommendedReason")
+    .textContent=
+    s.attempts
+      ?`Your current weakest area is ${topic}.`
+      :"Let's establish your baseline.";
+
+}
+
+
+/* =========================================================
+   TRAINING ENGINE
+========================================================= */
+
+let forcedTopic=null;
+
+function startTraining(topic=null){
+
+  forcedTopic=topic;
+
+  showPage("train");
+
+  session={
+    active:true,
+    question:null,
+    number:0,
+    correct:0,
+    total:0,
+    startTime:0,
+    elapsed:0,
+    pendingMistake:false
+  };
+
+  document.getElementById("sessionTitle")
+    .textContent=
+    topic
+      ?`${TOPICS[topic].icon} ${topic}`
+      :"Adaptive Training";
+
+  nextQuestion();
+
+}
+
+
+function chooseTopic(){
+
+  const u=db.users[currentUser];
+
+  if(forcedTopic)
+    return forcedTopic;
+
+  /*
+    Weak skills are weighted more heavily.
+
+    A topic at rating 1 can appear many times.
+    A mastered topic can still appear, but less often.
+  */
+
+  let pool=[];
+
+  Object.entries(u.skills).forEach(([topic,s])=>{
+
+    const weight=
+      Math.max(
+        1,
+        Math.round(
+          12-(s.rating)
+        )
+      );
+
+    for(let i=0;i<weight;i++)
+      pool.push(topic);
+
+  });
+
+  return pool[
+    Math.floor(
+      Math.random()*pool.length
+    )
+  ];
+
+}
+
+
+function difficultyFor(topic){
+
+  const s=
+    db.users[currentUser]
+      .skills[topic];
+
+  /*
+    Rating controls progression.
+
+    1-3 = Easy
+    3-5.5 = Mid
+    5.5-8 = Hard
+    8+ = Expert
+  */
+
+  if(s.rating<3)return "easy";
+  if(s.rating<5.5)return "mid";
+  if(s.rating<8)return "hard";
+
+  return "expert";
+
+}
+
+
+/* =========================================================
+   QUESTION GENERATION
+========================================================= */
+
+function nextQuestion(){
+
+  if(!session.active)return;
+
+  if(session.total>=12){
+
+    endSession();
+    return;
+
+  }
+
+  session.number++;
+
+  session.total++;
+
+  const topic=chooseTopic();
+
+  const difficulty=difficultyFor(topic);
+
+  const q=
+    generateQuestion(topic,difficulty);
+
+  session.question=q;
+
+  session.startTime=Date.now();
+
+  document.getElementById("sessionProgress")
+    .textContent=
+    `Question ${session.number} / 12`;
+
+  document.getElementById("questionTopic")
+    .textContent=
+    `${TOPICS[topic].icon} ${topic}`;
+
+  const diff=
+    document.getElementById("questionDifficulty");
+
+  diff.textContent=difficulty.toUpperCase();
+
+  diff.className=
+    "difficulty "+difficulty;
+
+  document.getElementById("questionType")
+    .textContent=q.type;
+
+  document.getElementById("questionText")
+    .textContent=q.text;
+
+  document.getElementById("answerInput")
+    .value="";
+
+  document.getElementById("answerInput")
+    .disabled=false;
+
+  document.getElementById("hintBox")
+    .textContent="";
+
+  document.getElementById("feedback")
+    .className="feedback";
+
+  document.getElementById("mistakeArea")
+    .classList.add("hidden");
+
+  document.querySelector("#nextQuestionBtn")
+    .classList.remove("hidden");
+
+  document.getElementById("answerInput")
+    .focus();
+
+}
+
+
+/*
+  Question object:
+
+  {
+    topic,
+    difficulty,
+    type,
+    text,
+    answer,
+    hint,
+    explanation
+  }
+*/
+
+function generateQuestion(topic,difficulty){
+
+  const generators={
+
+    "Layered Mathematics":genLayered,
+    "Division & Fractions":genDivision,
+    "Algebra":genAlgebra,
+    "Factorisation":genFactorisation,
+    "Sets":genSets,
+    "Relations":genRelations,
+    "Functions":genFunctions,
+    "Statistics":genStatistics,
+    "Trigonometry":genTrig,
+    "Trig Functions":genTrigFunctions,
+    "Matrices":genMatrices,
+    "Sequences":genSequences,
+    "Probability":genProbability,
+    "Calculus":genCalculus
+
+  };
+
+  return generators[topic](difficulty);
+
+}
+
+
+/* =========================================================
+   LAYERED MATHEMATICS
+========================================================= */
+
+function genLayered(d){
+
+  if(d==="easy"){
+
+    const a=rand(30,80);
+    const b=rand(2,8);
+
+    return {
+      type:"🧮 COMPUTE",
+      text:`${a} ÷ ${b}`,
+      answer:a/b,
+      hint:"Division is asking how many groups of the divisor fit into the dividend.",
+      explanation:
+        `${a} ÷ ${b} = ${a/b}.`
+    };
+
+  }
+
+
+  if(d==="mid"){
+
+    const a=rand(20,50);
+    const b=rand(3,9);
+    const c=rand(2,7);
+
+    return {
+      type:"🔗 LAYER",
+      text:`(${a} − ${b}) × ${c} ÷ ${b}`,
+      answer:(a-b)*c/b,
+      hint:"Brackets first. Then multiplication/division from left to right.",
+      explanation:
+        `(${a} − ${b}) = ${a-b}\n\n`+
+        `${a-b} × ${c} = ${(a-b)*c}\n\n`+
+        `${(a-b)*c} ÷ ${b} = ${(a-b)*c/b}`
+    };
+
+  }
+
+
+  if(d==="hard"){
+
+    const a=rand(100,300);
+    const b=rand(20,80);
+    const c=rand(2,9);
+    const d2=rand(2,7);
+
+    const ans=
+      (a-b)/c*d2;
+
+    return {
+      type:"🔗 LAYER",
+      text:`(${a} − ${b}) ÷ ${c} × ${d2}`,
+      answer:ans,
+      hint:"Do not divide before the brackets. After the brackets, multiplication and division have equal priority.",
+      explanation:
+        `First:\n${a} − ${b} = ${a-b}\n\n`+
+        `Then:\n${a-b} ÷ ${c} × ${d2} = ${ans}`
+    };
+
+  }
+
+
+  return {
+    type:"🟣 EXPERT",
+    text:
+`Simplify:
+
+(3/4 − 1/6) ÷ (5/8)`,
+    answer:7/15,
+    hint:"Treat each bracket as one quantity first. Then divide by multiplying by the reciprocal.",
+    explanation:
+`3/4 − 1/6
+= 9/12 − 2/12
+= 7/12
+
+Now:
+
+(7/12) ÷ (5/8)
+= (7/12) × (8/5)
+= 14/15.`
+  };
+
+}
+
+
+/* =========================================================
+   DIVISION / FRACTIONS
+========================================================= */
+
+function genDivision(d){
+
+  if(d==="easy"){
+
+    const a=rand(20,90);
+    const b=rand(2,9);
+
+    return {
+      type:"➗ DIVISION",
+      text:`${a} ÷ ${b}`,
+      answer:a/b,
+      hint:"Use the calculator if arithmetic itself isn't the skill being tested.",
+      explanation:`${a} ÷ ${b} = ${a/b}.`
+    };
+
+  }
+
+
+  if(d==="mid"){
+
+    const a=rand(12,40);
+    const b=rand(2,8);
+
+    return {
+      type:"➗ FRACTION",
+      text:`${a}/${b} ÷ 2`,
+      answer:a/(b*2),
+      hint:"Dividing by 2 is the same as multiplying by 1/2.",
+      explanation:
+        `${a}/${b} ÷ 2\n= ${a}/${b} × 1/2\n= ${a}/${b*2}`
+    };
+
+  }
+
+
+  if(d==="hard"){
+
+    return {
+      type:"➗ ALGEBRAIC FRACTION",
+      text:`Simplify:\n\n(x² − 9) / (x + 3)`,
+      answer:"x-3",
+      hint:"Look at the numerator. It is a difference of squares.",
+      explanation:
+`x² − 9
+= (x − 3)(x + 3)
+
+Therefore:
+
+(x − 3)(x + 3) / (x + 3)
+= x − 3
+
+provided x ≠ −3.`
+    };
+
+  }
+
+
+  return {
+    type:"🟣 EXPERT",
+    text:
+`Simplify:
+
+[(2/x) + (1/(x+1))] ÷ [3/x]`,
+    answer:"(3x+2)/(3(x+1))",
+    hint:"Find a common denominator inside the first bracket, then divide by multiplying by x/3.",
+    explanation:
+`The first bracket is:
+
+2/x + 1/(x+1)
+
+Common denominator:
+
+[2(x+1)+x] / [x(x+1)]
+
+= (3x+2)/[x(x+1)]
+
+Now divide by 3/x:
+
+(3x+2)/[x(x+1)] × x/3
+
+= (3x+2)/[3(x+1)].`
+  };
+
+}
+
+
+/* =========================================================
+   ALGEBRA
+========================================================= */
+
+function genAlgebra(d){
+
+  if(d==="easy"){
+
+    const x=rand(2,9);
+    const a=rand(2,6);
+    const b=rand(1,12);
+    const result=a*x+b;
+
+    return {
+      type:"ALGEBRA",
+      text:`Solve for x:\n\n${a}x + ${b} = ${result}`,
+      answer:x,
+      hint:"Undo operations in reverse order.",
+      explanation:
+`${a}x + ${b} = ${result}
+
+Subtract ${b}:
+
+${a}x = ${result-b}
+
+Divide by ${a}:
+
+x = ${x}`
+    };
+
+  }
+
+
+  if(d==="mid"){
+
+    return {
+      type:"ALGEBRA",
+      text:`Solve:\n\n3(x − 4) = 2x + 7`,
+      answer:19,
+      hint:"Expand the bracket before collecting x terms.",
+      explanation:
+`3x − 12 = 2x + 7
+
+Subtract 2x:
+
+x − 12 = 7
+
+Add 12:
+
+x = 19`
+    };
+
+  }
+
+
+  if(d==="hard"){
+
+    return {
+      type:"ALGEBRA",
+      text:`Solve:\n\n2(x − 3) + 5 = 3(x + 1) − 4`,
+      answer:-6,
+      hint:"Expand both sides, then collect x terms.",
+      explanation:
+`2x − 6 + 5 = 3x + 3 − 4
+
+2x − 1 = 3x − 1
+
+Subtract 2x:
+
+−1 = x − 1
+
+Therefore:
+
+x = 0`
+    };
+
+  }
+
+
+  return {
+    type:"🟣 EXPERT",
+    text:
+`If
+
+a/b + b/a = 5,
+
+find:
+
+a² + b²
+────────
+ab`,
+    answer:5,
+    hint:"Notice that the expression you are asked to find is already almost identical to the given expression.",
+    explanation:
+`a/b + b/a
+
+= a²/(ab) + b²/(ab)
+
+= (a²+b²)/(ab)
+
+So the requested expression is exactly 5.`
+  };
+
+}
+
+
+/* =========================================================
+   FACTORISATION
+========================================================= */
+
+function genFactorisation(d){
+
+  if(d==="easy"){
+
+    return {
+      type:"🧩 FACTOR PAIRS",
+      text:`Factorise:\n\nx² + 5x + 6`,
+      answer:"(x+2)(x+3)",
+      hint:"Find two numbers whose product is 6 and sum is 5.",
+      explanation:
+`We need:
+
+product = 6
+sum = 5
+
+The numbers are 2 and 3.
+
+Therefore:
+
+x² + 5x + 6
+= (x+2)(x+3)`
+    };
+
+  }
+
+
+  if(d==="mid"){
+
+    return {
+      type:"🧩 MIDDLE TERM",
+      text:`Factorise:\n\n2x² + 7x + 3`,
+      answer:"(2x+1)(x+3)",
+      hint:"Split 7x into 6x + x. The two numbers come from 2×3 = 6 and 1×1 = 1.",
+      explanation:
+`2x² + 7x + 3
+
+Split 7x:
+
+2x² + 6x + x + 3
+
+Group:
+
+2x(x+3) + 1(x+3)
+
+Therefore:
+
+(2x+1)(x+3)`
+    };
+
+  }
+
+
+  if(d==="hard"){
+
+    return {
+      type:"🧩 MIDDLE TERM",
+      text:`Factorise:\n\n6x² + 11x + 3`,
+      answer:"(3x+1)(2x+3)",
+      hint:"You need two terms whose product is 6×3 = 18 and whose sum is 11.",
+      explanation:
+`We need numbers with:
+
+product = 18
+sum = 11
+
+They are 9 and 2.
+
+6x² + 9x + 2x + 3
+
+= 3x(2x+3) + 1(2x+3)
+
+= (3x+1)(2x+3)`
+    };
+
+  }
+
+
+  return {
+    type:"🟣 EXPERT FACTORISATION",
+    text:
+`Factorise completely:
+
+12x² − 17x + 6`,
+    answer:"(3x-2)(4x-3)",
+    hint:"ac = 72. Find two numbers that multiply to 72 and add to −17.",
+    explanation:
+`ac = 12×6 = 72
+
+We need:
+
+product = 72
+sum = −17
+
+The numbers are −8 and −9.
+
+12x² − 8x − 9x + 6
+
+= 4x(3x−2) − 3(3x−2)
+
+= (4x−3)(3x−2).`
+  };
+
+}
+
+
+/* =========================================================
+   SETS
+========================================================= */
+
+function genSets(d){
+
+  if(d==="easy"){
+
+    return {
+      type:"SETS",
+      text:`A = {1,2,3,4}\nB = {3,4,5,6}\n\nHow many elements are in A ∩ B?`,
+      answer:2,
+      hint:"Intersection means elements common to both sets.",
+      explanation:
+`A ∩ B = {3,4}
+
+Therefore:
+
+n(A ∩ B) = 2`
+    };
+
+  }
+
+
+  if(d==="mid"){
+
+    return {
+      type:"SETS",
+      text:`A = {1,2,3,4,5}\nB = {4,5,6,7}\n\nHow many elements are in A ∪ B?`,
+      answer:7,
+      hint:"Union contains everything from either set, without duplicates.",
+      explanation:
+`A ∪ B = {1,2,3,4,5,6,7}
+
+There are 7 elements.`
+    };
+
+  }
+
+
+  if(d==="hard"){
+
+    return {
+      type:"SETS",
+      text:`A has 20 elements.\nB has 15 elements.\nA ∩ B has 6 elements.\n\nFind n(A ∪ B).`,
+      answer:29,
+      hint:"n(A∪B)=n(A)+n(B)−n(A∩B).",
+      explanation:
+`20 + 15 − 6 = 29`
+    };
+
+  }
+
+
+  return {
+    type:"🟣 EXPERT SETS",
+    text:
+`A set has 40 elements.
+
+|A| = 25
+|B| = 22
+|A ∩ B| = 10
+
+How many elements are outside A ∪ B?`,
+    answer:3,
+    hint:"First find |A ∪ B|, then subtract from the universal set.",
+    explanation:
+`|A∪B|
+= 25 + 22 − 10
+= 37
+
+40 − 37 = 3`
+  };
+
+}
+
+
+/* =========================================================
+   RELATIONS
+========================================================= */
+
+function genRelations(d){
+
+  if(d==="easy"){
+
+    return {
+      type:"RELATIONS",
+      text:
+`R = {(1,2),(2,3),(3,4)}
+
+What is the domain of R?
+
+Enter the values separated by commas.`,
+      answer:"1,2,3",
+      hint:"The domain contains the first coordinate of every ordered pair.",
+      explanation:
+`Take the first value from each pair:
+
+(1,2)
+(2,3)
+(3,4)
+
+Domain = {1,2,3}`
+    };
+
+  }
+
+
+  if(d==="mid"){
+
+    return {
+      type:"RELATIONS",
+      text:
+`R = {(1,4),(2,5),(3,6)}
+
+What is the range?`,
+      answer:"4,5,6",
+      hint:"The range contains the second coordinates.",
+      explanation:
+`Range = {4,5,6}`
+    };
+
+  }
+
+
+  if(d==="hard"){
+
+    return {
+      type:"RELATIONS",
+      text:
+`Is this relation a function?
+
+{(1,3),(2,4),(1,5)}
+
+Answer yes or no.`,
+      answer:"no",
+      hint:"A function cannot give the same input two different outputs.",
+      explanation:
+`Input 1 produces both 3 and 5.
+
+Therefore one input has two outputs.
+
+It is NOT a function.`
+    };
+
+  }
+
+
+  return {
+    type:"🟣 EXPERT RELATIONS",
+    text:
+`A relation R on {1,2,3} is:
+
+R = {(1,1),(2,2),(3,3),(1,2),(2,1)}
+
+Is R symmetric?
+
+Answer yes or no.`,
+    answer:"yes",
+    hint:"For symmetry, whenever (a,b) appears, (b,a) must also appear.",
+    explanation:
+`(1,2) is present and (2,1) is present.
+
+The self-pairs automatically satisfy symmetry.
+
+Therefore R is symmetric.`
+  };
+
+}
+
+
+/* =========================================================
+   FUNCTIONS
+========================================================= */
+
+function genFunctions(d){
+
+  if(d==="easy"){
+
+    return {
+      type:"FUNCTIONS",
+      text:`If f(x)=2x+3,\n\nfind f(4).`,
+      answer:11,
+      hint:"f(4) means substitute x=4.",
+      explanation:
+`f(4)=2(4)+3=11`
+    };
+
+  }
+
+
+  if(d==="mid"){
+
+    return {
+      type:"FUNCTIONS",
+      text:`f(x)=x²−3x+2\n\nFind f(−2).`,
+      answer:12,
+      hint:"Be careful: (−2)² is positive.",
+      explanation:
+`f(−2)
+= (−2)² − 3(−2) + 2
+= 4 + 6 + 2
+= 12`
+    };
+
+  }
+
+
+  if(d==="hard"){
+
+    return {
+      type:"FUNCTIONS",
+      text:
+`f(x)=2x+1
+g(x)=x²
+
+Find (g∘f)(2).`,
+      answer:25,
+      hint:"g∘f means g(f(x)). Do f first.",
+      explanation:
+`f(2)=5
+
+g(5)=25
+
+Therefore:
+
+(g∘f)(2)=25`
+    };
+
+  }
+
+
+  return {
+    type:"🟣 EXPERT FUNCTIONS",
+    text:
+`f(x) = (x−1)/(x+2)
+
+Find f⁻¹(x).
+
+Give the expression in the form:
+( ... )/( ... )`,
+    answer:"(1+2x)/(1-x)",
+    hint:"Start with y=(x−1)/(x+2), then swap x and y and solve for y.",
+    explanation:
+`y=(x−1)/(x+2)
+
+y(x+2)=x−1
+
+yx+2y=x−1
+
+yx−x=−1−2y
+
+x(y−1)=−1−2y
+
+y=(1+2y)/(1−y)
+
+Thus:
+
+f⁻¹(x)=(1+2x)/(1−x)`
+  };
+
+}
+
+
+/* =========================================================
+   STATISTICS
+========================================================= */
+
+function genStatistics(d){
+
+  if(d==="easy"){
+
+    return {
+      type:"STATISTICS",
+      text:`Find the mean:\n\n4, 6, 8`,
+      answer:6,
+      hint:"Add all values and divide by how many values there are.",
+      explanation:`(4+6+8)/3 = 6`
+    };
+
+  }
+
+
+  if(d==="mid"){
+
+    return {
+      type:"STATISTICS",
+      text:`Find the mean:\n\n2, 4, 6, 8, 10`,
+      answer:6,
+      hint:"There are five values.",
+      explanation:`30/5 = 6`
+    };
+
+  }
+
+
+  if(d==="hard"){
+
+    return {
+      type:"STATISTICS",
+      text:
+`A dataset has mean 20.
+
+Every value is increased by 5.
+
+What is the new mean?`,
+      answer:25,
+      hint:"Adding the same constant to every observation shifts the mean by that constant.",
+      explanation:
+`Every value increases by 5, so the mean also increases by 5.
+
+20+5=25`
+    };
+
+  }
+
+
+  return {
+    type:"🟣 EXPERT STATISTICS",
+    text:
+`A dataset has variance 16.
+
+What is its standard deviation?`,
+    answer:4,
+    hint:"Standard deviation is the positive square root of variance.",
+    explanation:
+`SD = √variance
+
+= √16
+
+= 4`
+  };
+
+}
+
+
+/* =========================================================
+   TRIG
+========================================================= */
+
+function genTrig(d){
+
+  const bank={
+
+    easy:[
+      ["sin(30°)",0.5],
+      ["cos(60°)",0.5],
+      ["tan(45°)",1]
+    ],
+
+    mid:[
+      ["sin(60°)",0.8660254038],
+      ["cos(30°)",0.8660254038]
+    ],
+
+    hard:[
+      ["sin²(30°)+cos²(30°)",1],
+      ["tan(45°)×cos(60°)",0.5]
+    ]
+
+  };
+
+  if(d!=="expert"){
+
+    const x=
+      bank[d][
+        Math.floor(
+          Math.random()*bank[d].length
+        )
+      ];
+
+    return {
+      type:"TRIG",
+      text:`Find:\n\n${x[0]}`,
+      answer:x[1],
+      hint:"Use the standard-angle values or a fundamental identity.",
+      explanation:`The value is approximately ${x[1]}.`
+    };
+
+  }
+
+  return {
+    type:"🟣 EXPERT TRIG",
+    text:
+`If sin θ = 3/5 and θ is acute,
+
+find cos θ.`,
+    answer:0.8,
+    hint:"Use sin²θ + cos²θ = 1. Acute angle means take the positive root.",
+    explanation:
+`cos²θ = 1 − sin²θ
+
+= 1 − 9/25
+
+= 16/25
+
+cosθ = 4/5 = 0.8`
+  };
+
+}
+
+
+/* =========================================================
+   TRIG FUNCTIONS
+========================================================= */
+
+function genTrigFunctions(d){
+
+  if(d==="easy"){
+
+    return {
+      type:"TRIG FUNCTIONS",
+      text:
+`What is the period of:
+
+y = sin x ?`,
+      answer:"2pi",
+      hint:"Sine repeats after one full revolution.",
+      explanation:
+`sin(x+2π)=sin(x).
+
+Therefore the period is 2π.`
+    };
+
+  }
+
+
+  if(d==="mid"){
+
+    return {
+      type:"TRIG FUNCTIONS",
+      text:
+`For y = sin(2x),
+
+what is the period?`,
+      answer:"pi",
+      hint:"For sin(kx), period = 2π/|k|.",
+      explanation:
+`Period = 2π/2 = π`
+    };
+
+  }
+
+
+  if(d==="hard"){
+
+    return {
+      type:"TRIG FUNCTIONS",
+      text:
+`What is the amplitude of:
+
+y = 3sin x ?`,
+      answer:3,
+      hint:"The coefficient in front of sine controls vertical stretch.",
+      explanation:
+`Amplitude = |3| = 3`
+    };
+
+  }
+
+
+  return {
+    type:"🟣 EXPERT TRIG FUNCTIONS",
+    text:
+`Find the period of:
+
+y = 2cos(3x − π/4) + 7`,
+    answer:"2pi/3",
+    hint:"Ignore horizontal shift and vertical shift. The coefficient of x controls the period.",
+    explanation:
+`For y=Acos(Bx+C)+D:
+
+period = 2π/|B|
+
+Here B=3.
+
+Therefore period = 2π/3.`
+  };
+
+}
+
+
+/* =========================================================
+   MATRICES
+========================================================= */
+
+function genMatrices(d){
+
+  if(d==="easy"){
+
+    return {
+      type:"MATRICES",
+      text:
+`A = [ [2, 3],
+      [4, 5] ]
+
+What is the order of A?
+
+Answer: rows × columns.`,
+      answer:"2x2",
+      hint:"Count rows first, then columns.",
+      explanation:
+`There are 2 rows and 2 columns.
+
+Order = 2×2`
+    };
+
+  }
+
+
+  if(d==="mid"){
+
+    return {
+      type:"MATRICES",
+      text:
+`A = [ [1,2],
+      [3,4] ]
+
+B = [ [5,6],
+      [7,8] ]
+
+Find the (1,1) entry of AB.`,
+      answer:19,
+      hint:"Row 1 of A dot column 1 of B.",
+      explanation:
+`(1)(5)+(2)(7)
+
+= 5+14
+
+= 19`
+    };
+
+  }
+
+
+  if(d==="hard"){
+
+    return {
+      type:"MATRICES",
+      text:
+`Find det(A):
+
+A = [ [3,2],
+      [1,4] ]`,
+      answer:10,
+      hint:"For [a b; c d], determinant = ad−bc.",
+      explanation:
+`det(A)=3(4)−2(1)
+
+=12−2
+
+=10`
+    };
+
+  }
+
+
+  return {
+    type:"🟣 EXPERT MATRICES",
+    text:
+`A = [ [2,1],
+      [1,1] ]
+
+Find the inverse of A.
+
+Give entries in order:
+a,b,c,d`,
+    answer:"1,-1,-1,2",
+    hint:"For a 2×2 matrix, inverse = 1/det × [d −b; −c a].",
+    explanation:
+`det(A)=2(1)−1(1)=1
+
+Therefore:
+
+A⁻¹ = [ 1  −1
+         −1  2 ]`
+  };
+
+}
+
+
+/* =========================================================
+   SEQUENCES
+========================================================= */
+
+function genSequences(d){
+
+  if(d==="easy"){
+
+    return {
+      type:"SEQUENCES",
+      text:
+`Find the next term:
+
+3, 6, 9, 12, ...`,
+      answer:15,
+      hint:"Look at the common difference.",
+      explanation:`The difference is 3, so the next term is 15.`
+    };
+
+  }
+
+
+  if(d==="mid"){
+
+    return {
+      type:"SEQUENCES",
+      text:
+`Find the 10th term:
+
+2, 5, 8, 11, ...`,
+      answer:29,
+      hint:"aₙ=a₁+(n−1)d",
+      explanation:`2+9(3)=29`
+    };
+
+  }
+
+
+  if(d==="hard"){
+
+    return {
+      type:"SEQUENCES",
+      text:
+`Find the 6th term:
+
+3, 6, 12, 24, ...`,
+      answer:96,
+      hint:"This is geometric. Multiply by the same number each time.",
+      explanation:`Each term doubles.
+
+3×2⁵=96`
+    };
+
+  }
+
+
+  return {
+    type:"🟣 EXPERT SEQUENCES",
+    text:
+`For an arithmetic sequence,
+
+a₅ = 17
+a₁₀ = 32
+
+Find the common difference.`,
+    answer:3,
+    hint:"From the 5th to the 10th term there are 5 equal jumps.",
+    explanation:
+`32−17=15
+
+There are 5 jumps.
+
+d=15/5=3`
+  };
+
+}
+
+
+/* =========================================================
+   PROBABILITY
+========================================================= */
+
+function genProbability(d){
+
+  if(d==="easy"){
+
+    return {
+      type:"PROBABILITY",
+      text:
+`A fair die is rolled.
+
+What is P(rolling a 6)?`,
+      answer:1/6,
+      hint:"One favourable outcome out of six.",
+      explanation:`P=1/6`
+    };
+
+  }
+
+
+  if(d==="mid"){
+
+    return {
+      type:"PROBABILITY",
+      text:
+`A fair die is rolled.
+
+What is P(even)?`,
+      answer:0.5,
+      hint:"Even outcomes are 2,4,6.",
+      explanation:`3/6=1/2=0.5`
+    };
+
+  }
+
+
+  if(d==="hard"){
+
+    return {
+      type:"PROBABILITY",
+      text:
+`A fair coin is tossed twice.
+
+What is P(exactly one head)?`,
+      answer:0.5,
+      hint:"List HH, HT, TH, TT.",
+      explanation:`Two of four outcomes have exactly one head.
+
+2/4=1/2`
+    };
+
+  }
+
+
+  return {
+    type:"🟣 EXPERT PROBABILITY",
+    text:
+`A bag contains 3 red and 2 blue balls.
+
+Two balls are drawn without replacement.
+
+What is the probability both are red?`,
+    answer:0.3,
+    hint:"The second probability changes after the first red is removed.",
+    explanation:
+`P(first red)=3/5
+
+Then:
+
+P(second red)=2/4
+
+Multiply:
+
+3/5×2/4=6/20=3/10=0.3`
+  };
+
+}
+
+
+/* =========================================================
+   CALCULUS
+========================================================= */
+
+function genCalculus(d){
+
+  if(d==="easy"){
+
+    return {
+      type:"CALCULUS",
+      text:
+`Differentiate:
+
+f(x)=x³`,
+      answer:"3x^2",
+      hint:"Use the power rule.",
+      explanation:`d(x³)/dx=3x²`
+    };
+
+  }
+
+
+  if(d==="mid"){
+
+    return {
+      type:"CALCULUS",
+      text:
+`Differentiate:
+
+f(x)=4x³−2x`,
+      answer:"12x^2-2",
+      hint:"Differentiate each term separately.",
+      explanation:
+`4x³ → 12x²
+
+−2x → −2
+
+Therefore:
+
+f'(x)=12x²−2`
+    };
+
+  }
+
+
+  if(d==="hard"){
+
+    return {
+      type:"CALCULUS",
+      text:
+`Find f'(x):
+
+f(x)=x²+3x+5`,
+      answer:"2x+3",
+      hint:"The derivative of a constant is zero.",
+      explanation:
+`2x+3+0=2x+3`
+    };
+
+  }
+
+
+  return {
+    type:"🟣 EXPERT CALCULUS",
+    text:
+`If
+
+f(x)=x³−3x²,
+
+at which x-values is the tangent horizontal?`,
+    answer:"0,2",
+    hint:"Horizontal tangent means f'(x)=0.",
+    explanation:
+`f'(x)=3x²−6x
+
+=3x(x−2)
+
+Therefore:
+
+x=0 or x=2`
+  };
+
+}
+
+
+/* =========================================================
+   ANSWER CHECKING
+========================================================= */
+
+function submitAnswer(){
+
+  if(!session.question)return;
+
+  const input=
+    document.getElementById("answerInput");
+
+  const value=input.value.trim();
+
+  if(!value){
+    toast("Put in an answer first.");
+    return;
+  }
+
+  const q=session.question;
+
+  const elapsed=
+    Math.max(
+      1,
+      Math.round(
+        (Date.now()-session.startTime)/1000
+      )
+    );
+
+  session.elapsed+=elapsed;
+
+  const correct=
+    matchAnswer(value,q.answer);
+
+  const u=db.users[currentUser];
+
+  const skill=
+    u.skills[q.topic];
+
+  u.attempts++;
+
+  skill.attempts++;
+
+  skill.time+=elapsed;
+
+  u.totalTime+=elapsed;
+
+  if(correct){
+
+    u.correct++;
+    skill.correct++;
+
+    session.correct++;
+
+    u.streak++;
+
+    u.bestStreak=
+      Math.max(
+        u.bestStreak,
+        u.streak
+      );
+
+    /*
+      Faster correct answers are worth slightly more,
+      but accuracy is always more important than speed.
+    */
+
+    let xp=
+      q.difficulty==="easy"?10:
+      q.difficulty==="mid"?18:
+      q.difficulty==="hard"?28:
+      42;
+
+    if(elapsed<=10)
+      xp+=5;
+
+    u.xp+=xp;
+
+    /*
+      Successful questions increase mastery.
+    */
+
+    skill.rating=
+      Math.min(
+        10,
+        skill.rating+
+        (
+          q.difficulty==="easy"?0.12:
+          q.difficulty==="mid"?0.20:
+          q.difficulty==="hard"?0.30:
+          0.40
+        )
+      );
+
+    showFeedback(
+      true,
+      `✅ Correct! +${xp} XP`,
+      `${q.explanation}\n\nTime: ${elapsed}s`
+    );
+
+    document.getElementById("mistakeArea")
+      .classList.add("hidden");
+
+  }else{
+
+    u.streak=0;
+
+    /*
+      Mistakes lower rating slightly.
+
+      The exact mistake category is collected
+      after the answer.
+    */
+
+    skill.rating=
+      Math.max(
+        1,
+        skill.rating-
+        (
+          q.difficulty==="expert"?0.28:0.18
+        )
+      );
+
+    session.pendingMistake=true;
+
+    showFeedback(
+      false,
+      "❌ Not quite — and that's useful.",
+      `Correct answer: ${q.answer}\n\n${q.explanation}\n\nTime: ${elapsed}s`
+    );
+
+    document.getElementById("mistakeArea")
+      .classList.remove("hidden");
+
+  }
+
+  u.history.push({
+    date:Date.now(),
+    topic:q.topic,
+    difficulty:q.difficulty,
+    correct:correct,
+    time:elapsed
+  });
+
+  /*
+    Keep history manageable.
+  */
+
+  if(u.history.length>1000)
+    u.history.shift();
+
+  saveDB();
+
+  input.disabled=true;
+
+  renderAll();
+
+}
+
+
+/* =========================================================
+   MISTAKE TRACKING
+========================================================= */
+
+function recordMistake(type){
+
+  const q=session.question;
+
+  if(!q)return;
+
+  const u=db.users[currentUser];
+
+  u.skills[q.topic].mistakes[type]++;
+
+  /*
+    The mistake gets recorded separately from
+    "wrong answer".
+
+    This is what eventually lets MathForge say:
+
+    "You know the concept but lose signs."
+  */
+
+  saveDB();
+
+  document.getElementById("mistakeArea")
+    .classList.add("hidden");
+
+  toast(
+    `Recorded: ${mistakeName(type)}`
+  );
+
+}
+
+
+function mistakeName(type){
+
+  const names={
+    arithmetic:"arithmetic",
+    sign:"sign handling",
+    operations:"operation order",
+    fractions:"fraction handling",
+    concept:"conceptual understanding",
+    method:"choosing the method"
+  };
+
+  return names[type];
+
+}
+
+
+/* =========================================================
+   ANSWER NORMALIZATION
+========================================================= */
+
+function matchAnswer(input,answer){
+
+  let a=
+    String(input)
+      .toLowerCase()
+      .replace(/\s+/g,"")
+      .replace(/−/g,"-");
+
+  let b=
+    String(answer)
+      .toLowerCase()
+      .replace(/\s+/g,"")
+      .replace(/−/g,"-");
+
+  /*
+    π normalization
+  */
+
+  b=b.replace(/pi/g,"π");
+  a=a.replace(/pi/g,"π");
+
+  if(a===b)return true;
+
+  /*
+    Numeric comparison.
+
+    This allows things like:
+    0.5
+    1/2
+
+    for numeric answers.
+  */
+
+  const av=parseMathNumber(a);
+  const bv=parseMathNumber(b);
+
+  if(
+    av!==null &&
+    bv!==null &&
+    Math.abs(av-bv)<0.0001
+  )
+    return true;
+
+  return false;
+
+}
+
+
+function parseMathNumber(v){
+
+  if(
+    !/^-?\d+(\.\d+)?(\/-?\d+(\.\d+)?)?$/.test(v)
+  )
+    return null;
+
+  try{
+
+    if(v.includes("/")){
+
+      const [a,b]=v.split("/");
+
+      return Number(a)/Number(b);
+
+    }
+
+    return Number(v);
+
+  }catch(e){
+
+    return null;
+
+  }
+
+}
+
+
+/* =========================================================
+   HINT / SKIP
+========================================================= */
+
+function showHint(){
+
+  if(!session.question)return;
+
+  document.getElementById("hintBox")
+    .textContent=
+    "💡 "+session.question.hint;
+
+}
+
+
+function skipQuestion(){
+
+  const u=db.users[currentUser];
+
+  u.streak=0;
+
+  saveDB();
+
+  toast("Skipped — let's try a different variation.");
+
+  nextQuestion();
+
+}
+
+
+/* =========================================================
+   SESSION END
+========================================================= */
+
+function endSession(){
+
+  session.active=false;
+
+  const percent=
+    session.total
+      ?Math.round(
+        session.correct/
+        session.total*
+        100
+      )
+      :0;
+
+  toast(
+    `Session complete: ${percent}%`
+  );
+
+  renderAll();
+
+  setTimeout(()=>{
+    showPage("dashboard");
+  },700);
+
+}
+
+
+/* =========================================================
+   LEARNING SYSTEM
+========================================================= */
+
+const LESSONS={
+
+  "Sets":{
+    title:"Sets — thinking in collections",
+
+    body:`
+      <h2>Sets</h2>
+
+      <p>
+      A <b>set</b> is a collection of distinct objects.
+      The objects are called elements.
+      </p>
+
+      <div class="math">
+        A = {1, 2, 3, 4}
+      </div>
+
+      <h3>Membership</h3>
+
+      <p>
+      If 3 belongs to A:
+      </p>
+
+      <div class="math">3 ∈ A</div>
+
+      <h3>Union</h3>
+
+      <p>
+      A ∪ B means everything that belongs to A or B.
+      Duplicates are not counted twice.
+      </p>
+
+      <h3>Intersection</h3>
+
+      <p>
+      A ∩ B means the elements common to both sets.
+      </p>
+
+      <div class="math">
+        {1,2,3} ∩ {2,3,4} = {2,3}
+      </div>
+
+      <div class="warning">
+        <b>Common trap:</b>
+        "or" in set union is inclusive. An element can
+        belong to both sets and still belong to the union.
+      </div>
+
+      <h3>Inclusion-exclusion</h3>
+
+      <div class="math">
+        n(A ∪ B) = n(A) + n(B) − n(A ∩ B)
+      </div>
+    `
+  },
+
+
+  "Relations":{
+    title:"Relations — pairing things",
+
+    body:`
+      <h2>Relations</h2>
+
+      <p>
+      A relation describes which elements are connected
+      to which other elements.
+      </p>
+
+      <div class="math">
+        R = {(1,4),(2,5),(3,6)}
+      </div>
+
+      <h3>Domain</h3>
+
+      <p>
+      Take the first coordinates:
+      </p>
+
+      <div class="math">
+        Domain = {1,2,3}
+      </div>
+
+      <h3>Range</h3>
+
+      <p>
+      Take the second coordinates:
+      </p>
+
+      <div class="math">
+        Range = {4,5,6}
+      </div>
+
+      <div class="note">
+        A relation is more general than a function.
+        Every function is a relation, but not every relation
+        is a function.
+      </div>
+
+      <h3>Symmetry</h3>
+
+      <p>
+      A relation is symmetric if whenever (a,b) is present,
+      (b,a) is also present.
+      </p>
+    `
+  },
+
+
+  "Functions":{
+    title:"Functions — one input, one output",
+
+    body:`
+      <h2>Functions</h2>
+
+      <p>
+      A function is a special type of relation.
+      Each input must have <b>exactly one</b> output.
+      </p>
+
+      <div class="math">
+        f(x) = 2x + 3
+      </div>
+
+      <h3>Function notation</h3>
+
+      <p>
+      f(4) does not mean "f multiplied by 4".
+      It means:
+      </p>
+
+      <div class="math">
+        Put x = 4 into the rule.
+        <br><br>
+        f(4) = 2(4)+3 = 11
+      </div>
+
+      <h3>Composition</h3>
+
+      <div class="math">
+        (g∘f)(x) = g(f(x))
+      </div>
+
+      <div class="warning">
+        <b>Deep trap:</b>
+        Composition has an order. g∘f generally isn't
+        the same as f∘g.
+      </div>
+
+      <h3>Inverse functions</h3>
+
+      <p>
+      An inverse reverses the input-output relationship.
+      </p>
+
+      <div class="math">
+        f(a)=b
+        <br>
+        means
+        <br>
+        f⁻¹(b)=a
+      </div>
+    `
+  },
+
+
+  "Statistics":{
+    title:"Statistics — describing data",
+
+    body:`
+      <h2>Statistics</h2>
+
+      <p>
+      Statistics isn't just calculating averages.
+      It is about understanding what data says.
+      </p>
+
+      <h3>Mean</h3>
+
+      <div class="math">
+        Mean = Sum of observations / Number of observations
+      </div>
+
+      <h3>Variance</h3>
+
+      <p>
+      Variance measures the average squared distance
+      from the mean.
+      </p>
+
+      <h3>Standard deviation</h3>
+
+      <div class="math">
+        Standard deviation = √variance
+      </div>
+
+      <div class="note">
+        Variance is in squared units.
+        Standard deviation returns to the original units.
+      </div>
+
+      <h3>A useful transformation</h3>
+
+      <p>
+      If you add a constant c to every observation,
+      the mean also increases by c.
+      But the spread does not change.
+      </p>
+    `
+  },
+
+
+  "Trig Functions":{
+    title:"Trigonometric functions",
+
+    body:`
+      <h2>Trigonometric Functions</h2>
+
+      <p>
+      This is where ordinary trigonometry becomes
+      function mathematics.
+      </p>
+
+      <div class="math">
+        y = A sin(Bx+C)+D
+      </div>
+
+      <h3>Amplitude</h3>
+
+      <div class="math">
+        Amplitude = |A|
+      </div>
+
+      <h3>Period</h3>
+
+      <div class="math">
+        Period = 2π/|B|
+      </div>
+
+      <h3>Horizontal shift</h3>
+
+      <p>
+      C changes the horizontal position of the graph.
+      It does not change the period.
+      </p>
+
+      <h3>Vertical shift</h3>
+
+      <p>
+      D moves the graph up or down.
+      It does not change its amplitude.
+      </p>
+
+      <div class="warning">
+        <b>Common trap:</b>
+        The coefficient B affects the period.
+        The coefficient A affects amplitude.
+        Don't swap their jobs.
+      </div>
+    `
+  },
+
+
+  "Matrices":{
+    title:"Matrices — from arrays to linear algebra",
+
+    body:`
+      <h2>Matrices</h2>
+
+      <p>
+      A matrix is a rectangular arrangement of numbers.
+      </p>
+
+      <div class="math">
+        A = [ 2  3
+              4  5 ]
+      </div>
+
+      <h3>Order</h3>
+
+      <p>
+      Count rows × columns.
+      The matrix above is 2×2.
+      </p>
+
+      <h3>Multiplication</h3>
+
+      <p>
+      Matrix multiplication is <b>not</b> entry-by-entry.
+      </p>
+
+      <div class="math">
+        (AB)ᵢⱼ = row i of A · column j of B
+      </div>
+
+      <h3>Determinant</h3>
+
+      <div class="math">
+        | a  b |
+        | c  d |
+        <br><br>
+        det(A) = ad − bc
+      </div>
+
+      <h3>Inverse</h3>
+
+      <div class="math">
+        A⁻¹ = 1/det(A)
+        [ d  −b
+         −c   a ]
+      </div>
+
+      <div class="note">
+        Matrices eventually become much more than
+        calculations: they describe transformations,
+        systems of equations and linear maps.
+      </div>
+    `
+  },
+
+
+  "Division & Fractions":{
+    title:"Higher-level division",
+
+    body:`
+      <h2>Division in higher mathematics</h2>
+
+      <p>
+      The important jump is not larger numbers.
+      It is that division becomes part of algebraic structure.
+      </p>
+
+      <div class="math">
+        (x²−9)/(x+3)
+      </div>
+
+      <p>
+      You can't cancel arbitrary pieces.
+      First factor:
+      </p>
+
+      <div class="math">
+        x²−9 = (x−3)(x+3)
+      </div>
+
+      <p>
+      Now the common factor can be cancelled:
+      </p>
+
+      <div class="math">
+        [(x−3)(x+3)]/(x+3)=x−3
+      </div>
+
+      <div class="warning">
+        <b>Deep trap:</b>
+        You can cancel factors, not individual terms.
+        The + and − signs matter.
+      </div>
+
+      <h3>Nested fractions</h3>
+
+      <p>
+      Treat a complicated numerator or denominator as a
+      quantity first. Don't try to cancel blindly.
+      </p>
+    `
+  },
+
+
+  "Factorisation":{
+    title:"Factorisation and middle-term splitting",
+
+    body:`
+      <h2>Middle-term splitting</h2>
+
+      <p>
+      For ax²+bx+c, look for two numbers whose product is
+      ac and whose sum is b.
+      </p>
+
+      <div class="math">
+        6x²+11x+3
+      </div>
+
+      <p>
+      Here:
+      </p>
+
+      <div class="math">
+        ac = 18
+        <br>
+        b = 11
+      </div>
+
+      <p>
+      The pair is 9 and 2:
+      </p>
+
+      <div class="math">
+        6x²+9x+2x+3
+        <br><br>
+        3x(2x+3)+1(2x+3)
+        <br><br>
+        (3x+1)(2x+3)
+      </div>
+
+      <div class="note">
+        Don't guess factors randomly.
+        Convert the problem into:
+        <b>product + sum</b>.
+      </div>
+    `
+  },
+
+
+  "Layered Mathematics":{
+    title:"Layered mathematical expressions",
+
+    body:`
+      <h2>Why higher mathematics feels harder</h2>
+
+      <p>
+      A problem can contain several individually easy ideas
+      but become difficult because you must control all of them
+      simultaneously.
+      </p>
+
+      <div class="math">
+        (18−6) ÷ 3 × 2
+      </div>
+
+      <p>
+      The challenge is not division alone.
+      You need:
+      </p>
+
+      <ul>
+        <li>bracket handling</li>
+        <li>subtraction</li>
+        <li>division</li>
+        <li>multiplication</li>
+        <li>left-to-right control</li>
+      </ul>
+
+      <div class="warning">
+        When something looks scary, don't solve the entire
+        expression mentally. Break it into controlled steps.
+      </div>
+    `
+  }
+
+};
+
+
+/* =========================================================
+   LEARN UI
+========================================================= */
+
+let selectedLesson="Sets";
+
+
+function renderLearn(){
+
+  const list=
+    document.getElementById("chapterList");
+
+  list.innerHTML="";
+
+  Object.keys(LESSONS).forEach(topic=>{
+
+    const b=
+      document.createElement("button");
+
+    b.className=
+      "chapter-btn "+
+      (topic===selectedLesson?"active":"");
+
+    b.textContent=
+      `${TOPICS[topic]?.icon||"📚"} ${topic}`;
+
+    b.onclick=()=>{
+      selectedLesson=topic;
+      renderLearn();
+    };
+
+    list.appendChild(b);
+
+  });
+
+  const lesson=
+    LESSONS[selectedLesson];
+
+  document.getElementById("lessonContent")
+    .innerHTML=
+      lesson.body+
+      `<button
+        class="btn primary"
+        onclick="startTraining('${escapeAttr(selectedLesson)}')"
+        style="margin-top:18px">
+        🎯 Train this concept
+      </button>`;
+
+}
+
+
+function openLesson(topic){
+
+  selectedLesson=topic;
+
+  showPage("learn");
+
+}
+
+
+/* =========================================================
+   FUN FACTS
+========================================================= */
+
+const FUN_FACTS=[
+
+  {
+    title:"You can't cancel terms — only factors.",
+    text:
+`A very common algebra mistake is cancelling across addition.
+
+People see:
+
+(x+3)/x
+
+and want to cancel the x.
+
+But x is not a factor of the entire numerator.
+The numerator is a SUM.`,
+
+    math:"(x+3)/x ≠ 3",
+
+    remember:
+      "Cancellation works with multiplication factors, not separate terms.",
+
+    question:
+      "Simplify: (x²−9)/(x+3)",
+
+    answer:"x-3",
+
+    explanation:
+      "Factor x²−9 first: (x−3)(x+3). Now the common factor x+3 can be cancelled."
+  },
+
+
+  {
+    title:"Division by a fraction asks 'how many of these fit?'",
+    text:
+`Dividing by a fraction isn't just a mechanical rule.
+
+3/4 ÷ 1/2 asks:
+
+"How many halves fit inside three quarters?"
+
+The answer is 1.5.`,
+
+    math:"3/4 ÷ 1/2 = 3/2",
+
+    remember:
+      "Dividing by a fraction is multiplying by its reciprocal.",
+
+    question:
+      "Calculate: (2/3) ÷ (4/9)",
+
+    answer:"3/2",
+
+    explanation:
+      "2/3 × 9/4 = 18/12 = 3/2."
+  },
+
+
+  {
+    title:"Function notation is substitution, not multiplication.",
+    text:
+`f(3) doesn't mean f × 3.
+
+It means:
+
+"Take the rule called f and use 3 as its input."`,
+
+    math:"f(x)=2x+5 → f(3)=11",
+
+    remember:
+      "The number inside f( ) is the input.",
+
+    question:
+      "If f(x)=x²−2x, find f(−3).",
+
+    answer:"15",
+
+    explanation:
+      "f(−3)=9+6=15. The negative sign matters because (−3)² is positive."
+  },
+
+  {
+    title:"Matrix multiplication is row × column.",
+    text:
+`A matrix is not multiplied entry-by-entry.
+
+The first entry of AB comes from:
+
+row 1 of A · column 1 of B.`,
+
+    math:"[1 2] · [5 7] = 1(5)+2(7)=19",
+
+    remember:
+      "Think: row meets column.",
+
+    question:
+      "Find the (1,1) entry of [1 2;3 4][5 6;7 8].",
+
+    answer:"19",
+
+    explanation:
+      "First row × first column = 1×5+2×7=19."
+  }
+
+];
+
+let currentFun=null;
+
+
+function renderFunFact(){
+
+  const u=db.users[currentUser];
+
+  /*
+    Prefer a fact related to a weak topic.
+    For now the selection is weighted by novelty.
+  */
+
+  const unseen=
+    FUN_FACTS.filter(
+      (_,i)=>!u.funFactsSeen.includes(i)
+    );
+
+  const source=
+    unseen.length?unseen:FUN_FACTS;
+
+  const index=
+    FUN_FACTS.indexOf(
+      source[
+        Math.floor(
+          Math.random()*source.length
+        )
+      ]
+    );
+
+  currentFun=FUN_FACTS[index];
+
+  document.getElementById("funTitle")
+    .textContent=currentFun.title;
+
+  document.getElementById("funText")
+    .textContent=currentFun.text;
+
+  document.getElementById("funMath")
+    .textContent=currentFun.math;
+
+  document.getElementById("funRemember")
+    .textContent=
+    " "+currentFun.remember;
+
+  document.getElementById("funQuestion")
+    .textContent=currentFun.question;
+
+  document.getElementById("funAnswer")
+    .value="";
+
+  document.getElementById("funFeedback")
+    .textContent="";
+
+  if(
+    !u.funFactsSeen.includes(index)
+  ){
+
+    u.funFactsSeen.push(index);
+
+    saveDB();
+
+  }
+
+}
+
+
+function checkFunFact(){
+
+  if(!currentFun)return;
+
+  const input=
+    document.getElementById("funAnswer")
+      .value;
+
+  const correct=
+    matchAnswer(
+      input,
+      currentFun.answer
+    );
+
+  const box=
+    document.getElementById("funFeedback");
+
+  if(correct){
+
+    box.style.color=varGreen();
+
+    box.textContent=
+      `🔥 Correct.\n\n${currentFun.explanation}`;
+
+    const u=db.users[currentUser];
+
+    u.xp+=15;
+
+    saveDB();
+
+    renderAll();
+
+  }else{
+
+    box.style.color=varRed();
+
+    box.textContent=
+      `Not quite.\n\nAnswer: ${currentFun.answer}\n\n${currentFun.explanation}`;
+
+  }
+
+}
+
+
+/* =========================================================
+   SCOREBOARD
+========================================================= */
+
+function userScore(u){
+
+  const accuracy=
+    u.attempts
+      ?u.correct/u.attempts
+      :0;
+
+  const speed=
+    u.attempts
+      ?u.totalTime/u.attempts
+      :999;
+
+  const mastery=
+    masteryOf(u)/100;
+
+  /*
+    Score balances understanding and speed.
+
+    Accuracy and mastery matter far more than raw speed.
+  */
+
+  return(
+    accuracy*50+
+    mastery*40+
+    Math.max(0,1-Math.min(speed,120)/120)*10
+  );
+
+}
+
+
+function percentileFor(u,users){
+
+  const scores=
+    users
+      .map(userScore)
+      .sort((a,b)=>a-b);
+
+  if(scores.length<=1)
+    return 50;
+
+  const score=userScore(u);
+
+  const below=
+    scores.filter(x=>x<score).length;
+
+  return Math.round(
+    below/
+    (scores.length-1)*
+    100
+  );
+
+}
+
+
+function renderScoreboard(){
+
+  const users=
+    Object.values(db.users)
+      .sort(
+        (a,b)=>userScore(b)-userScore(a)
+      );
+
+  const body=
+    document.getElementById("scoreboardBody");
+
+  body.innerHTML="";
+
+  users.forEach((u,i)=>{
+
+    const accuracy=
+      u.attempts
+        ?Math.round(
+          u.correct/u.attempts*100
+        )
+        :0;
+
+    const speed=
+      u.attempts
+        ?Math.round(
+          u.totalTime/u.attempts
+        )+"s"
+        :"—";
+
+    const tr=
+      document.createElement("tr");
+
+    tr.innerHTML=`
+
+      <td class="rank">
+        ${i===0?"🥇":i===1?"🥈":i===2?"🥉":i+1}
+      </td>
+
+      <td>
+        ${u.avatar}
+        <b>${escapeHTML(u.name)}</b>
+      </td>
+
+      <td>
+        ${percentileFor(u,users)}th
+      </td>
+
+      <td>${accuracy}%</td>
+
+      <td>${speed}</td>
+
+      <td>${masteryOf(u)}%</td>
+
+      <td>${u.xp}</td>
+
+    `;
+
+    body.appendChild(tr);
+
+  });
+
+}
+
+
+/* =========================================================
+   CALCULATOR
+========================================================= */
+
+function toggleCalculator(){
+
+  document.getElementById("calculator")
+    .classList.toggle("hidden");
+
+}
+
+
+function calcInput(v){
+
+  document.getElementById("calcDisplay")
+    .value+=v;
+
+}
+
+
+function calcClear(){
+
+  document.getElementById("calcDisplay")
+    .value="";
+
+}
+
+
+function calcBack(){
+
+  const d=
+    document.getElementById("calcDisplay");
+
+  d.value=d.value.slice(0,-1);
+
+}
+
+
+function calcEqual(){
+
+  const d=
+    document.getElementById("calcDisplay");
+
+  try{
+
+    if(
+      !/^[0-9+\-*/().\s]+$/
+        .test(d.value)
+    )
+      throw Error();
+
+    d.value=
+      Function(
+        `"use strict";return (${d.value})`
+      )();
+
+  }catch(e){
+
+    d.value="Error";
+
+  }
+
+}
+
+
+/* =========================================================
+   UTILITIES
+========================================================= */
+
+function rand(a,b){
+
+  return Math.floor(
+    Math.random()*(b-a+1)
+  )+a;
+
+}
+
+
+function escapeHTML(s){
+
+  return String(s)
+    .replace(/&/g,"&amp;")
+    .replace(/</g,"&lt;")
+    .replace(/>/g,"&gt;")
+    .replace(/"/g,"&quot;")
+    .replace(/'/g,"&#039;");
+
+}
+
+
+function escapeAttr(s){
+
+  return String(s)
+    .replace(/'/g,"\\'");
+
+}
+
+
+function toast(message){
+
+  const t=
+    document.getElementById("toast");
+
+  t.textContent=message;
+
+  t.classList.remove("hidden");
+
+  setTimeout(()=>{
+    t.classList.add("hidden");
+  },2200);
+
+}
+
+
+function varGreen(){
+  return "#58e39b";
+}
+
+
+function varRed(){
+  return "#ff7c8c";
+}
+
+
+/* =========================================================
+   KEYBOARD
+========================================================= */
+
+document
+  .getElementById("answerInput")
+  .addEventListener("keydown",e=>{
+
+    if(e.key==="Enter")
+      submitAnswer();
+
+  });
+
+
+document
+  .getElementById("newProfile")
+  .addEventListener("keydown",e=>{
+
+    if(e.key==="Enter")
+      createProfile();
+
+  });
+
+
+document
+  .getElementById("funAnswer")
+  .addEventListener("keydown",e=>{
+
+    if(e.key==="Enter")
+      checkFunFact();
+
+  });
+
+
+/* =========================================================
+   STARTUP
+========================================================= */
+
+renderProfiles();
+
+if(
+  db.current &&
+  db.users[db.current]
+){
+
+  login(db.current);
+
+}else{
+
+  document
+    .getElementById("loginScreen")
+    .classList.remove("hidden");
+
+}
+</script>
+
+</body>
+</html>
